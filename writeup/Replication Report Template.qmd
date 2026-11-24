@@ -125,7 +125,7 @@ here::i_am("writeup/Replication Report Template.qmd")
 
 #### Import all data
 #### get a vector of all csv file paths in data folder
- files <- list.files(path = here("data/full_data"), pattern = "\\.csv$", full.names = TRUE)
+ files <- list.files(path = here("data/N_60_data"), pattern = "\\.csv$", full.names = TRUE)
 #### read and combine into one dataframe
  data <- read_csv(files)
  
@@ -261,6 +261,14 @@ ggplot(data=data_exploratory, aes(x=format_type, y=rating))+
     "digital" = "Digital",
     "nondigital" = "Physical"))+
     theme(legend.position = "none")
+
+#look at just item ratings
+ggplot(data = data_replication, aes(x=item, y=rating))+
+  geom_jitter(alpha=0.5, aes(color=item))+
+  stat_summary(fun="mean", geom="point", size=5)+
+  stat_summary(fun.data = "mean_cl_boot", geom="errorbar", width = 0.12)+
+  theme_classic()+
+  theme(legend.position = "none")
   
 ```
 
@@ -344,7 +352,9 @@ doca.adult.digital <- subset(data_replication, format_type == "digital")
 doca.adult.nondigital <- subset(data_replication, format_type == "nondigital")
 
 t.test(doca.adult.digital$rating, mu=0)
+cohens_d(doca.adult.digital$rating, mu=0)
 t.test(doca.adult.nondigital$rating, mu=0)
+cohens_d(doca.adult.nondigital$rating, mu=0)
 ```
 
 ```{r}
