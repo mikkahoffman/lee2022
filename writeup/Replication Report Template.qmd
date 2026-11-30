@@ -217,7 +217,10 @@ ggplot(data = data_replication, aes(y=rating, x=item))+
   theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 
 #jitter plot by item and format - exploratory data included
-ggplot(data = data_exploratory, aes(y=rating, x=item))+
+data_exploratory |> 
+  mutate(item = factor(item,
+                          levels = c("book", "drawing", "game", "music", "movie", "photo", "adultphoto", "kidphoto"))) |> 
+ggplot(aes(y=rating, x=item))+
   geom_jitter(aes(color=format_type))+
   stat_summary(fun = "mean",
                geom = "point",
@@ -231,7 +234,8 @@ ggplot(data = data_exploratory, aes(y=rating, x=item))+
   theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 
 #look at data by item and format
-ggplot(data=data_replication, aes(x=format_type, y=rating))+
+data_replication |> 
+ggplot(aes(x=format_type, y=rating))+
   geom_jitter(aes(color=format_type), alpha = 0.5)+
   stat_summary(fun = "mean", geom = "point", size = 2)+
   stat_summary(fun.data = "mean_cl_boot", geom = "errorbar", width = 0.12)+
@@ -291,7 +295,7 @@ doca.adult.null <- lmer(rating ~ (1|subject_id), data = data_replication, REML=F
 doca.adult.m1 <- update(doca.adult.full, ~ . -format_type:item)
   anova(doca.adult.full, doca.adult.m1)
   drop1(doca.adult.m1, test="Chisq")
-  
+ 
 doca.adult.m2 <- update(doca.adult.full, ~ . -format_type:item -item)
   anova(doca.adult.m2, doca.adult.m1) 
   drop1(doca.adult.m2, test="Chisq")
@@ -344,8 +348,7 @@ ggplot(data=data_replication, aes(x=format_type, y=rating))+
 
 ### Exploratory analyses
 
-Any follow-up analyses desired (not required).
-
+One-sided t-test comparing digital and nondigital ratings to a neutral valence of 0:
 ```{r}
 # do ratings differ from neutral? 
 doca.adult.digital <- subset(data_replication, format_type == "digital")
@@ -358,106 +361,8 @@ cohens_d(doca.adult.nondigital$rating, mu=0)
 ```
 
 ```{r}
-# Adult: Do their explanations differ by format type?
-#doca.adult.why.full <- glmmTMB(coding ~ category*format.type + (1|subjectid), 
- #                                       family = binomial, data = doca.adult.why, na.action = na.exclude)
-
-#doca.adult.why.null <- glmmTMB(coding ~ (1|subjectid), 
- #                                       family = binomial, data = doca.adult.why, na.action = na.exclude)
-
-  #  anova(doca.adult.why.full, doca.adult.why.null, test="LRT") 
-   # drop1(doca.adult.why.full, test="Chisq")
-
-## Unpack the interaction between Category and Format Type
-    ## ownership
-  #  doca.adult.why.ownership <- subset(doca.adult.why, category == "Ownership")
-   # doca.adult.why.ownership.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-  #                                           family = binomial, data = doca.adult.why.ownership)
-    
-  #  doca.adult.why.ownership.null <- glmmTMB(coding ~ (1|subjectid), 
-   #                                          family = binomial, data = doca.adult.why.ownership)
-   
-    #anova(doca.adult.why.ownership.full, doca.adult.why.ownership.null, test="LRT") 
-  #  summary(doca.adult.why.ownership.full)
-
-    ## legality
-   # doca.adult.why.legality <- subset(doca.adult.why, category == "Legality")
-   # doca.adult.why.legality.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-   #                                         family = binomial, data = doca.adult.why.legality)
-    
-    #doca.adult.why.legality.null <- glmmTMB(coding ~ (1|subjectid), 
-     #                                       family = binomial, data = doca.adult.why.legality)
-    
-   #   anova(doca.adult.why.legality.full, doca.adult.why.legality.null, test="LRT") 
-    #  summary(doca.adult.why.legality.full)
-
-    ## morality
-  #  doca.adult.why.morality <- subset(doca.adult.why, category == "Morality")
-   # doca.adult.why.morality.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-    #                                        family = binomial, data = doca.adult.why.morality)
-    
-    #doca.adult.why.morality.null <- glmmTMB(coding ~ (1|subjectid), 
-     #                                       family = binomial, data = doca.adult.why.morality)
-    
-      #anova(doca.adult.why.morality.full, doca.adult.why.morality.null, test="LRT") 
-
-    ## harmlessness
-#    doca.adult.why.harm <- subset(doca.adult.why, category == "Harm")
-#    doca.adult.why.harm.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-#                                        family = binomial, data = doca.adult.why.harm) # model does not converge
-    
-    ## duplicability
-#    doca.adult.why.duplicability <- subset(doca.adult.why, category == "Duplicability")
-#    doca.adult.why.duplicability.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-#                                                 family = binomial, data = doca.adult.why.duplicability)
-    
-#    doca.adult.why.duplicability.null <- glmmTMB(coding ~ (1|subjectid), 
-#                                                 family = binomial, data = doca.adult.why.duplicability)
-    
-#      anova(doca.adult.why.duplicability.full, doca.adult.why.duplicability.null, test="LRT")
-#      summary(doca.adult.why.duplicability.full)
-      
-    ## public nature
-#    doca.adult.why.public <- subset(doca.adult.why, category == "Public")
-#    doca.adult.why.public.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-#                                                   family = binomial, data = doca.adult.why.public)
-    
-#    doca.adult.why.public.null <- glmmTMB(coding ~ (1|subjectid), 
-#                                          family = binomial, data = doca.adult.why.public)
-    
-#      anova(doca.adult.why.public.full, doca.adult.why.public.null, test="LRT")
-#      summary(doca.adult.why.public.full)
-      
-    ## item value
-#    doca.adult.why.itemvalue <- subset(doca.adult.why, category == "ItemValue")
-#    doca.adult.why.itemvalue.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-#                                             family = binomial, data = doca.adult.why.itemvalue)
-    
-#    doca.adult.why.itemvalue.null <- glmmTMB(coding ~ (1|subjectid), 
-#                                            family = binomial, data = doca.adult.why.itemvalue)
-    
-#      anova(doca.adult.why.itemvalue.full, doca.adult.why.itemvalue.null, test="LRT")
-      
-    ## possibility of being caught
-#    doca.adult.why.caught <- subset(doca.adult.why, category == "Caught")
-#    doca.adult.why.caught.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-#                                          family = binomial, data = doca.adult.why.caught)
-    
-#    doca.adult.why.caught.null <- glmmTMB(coding ~ (1|subjectid), 
-#                                          family = binomial, data = doca.adult.why.caught)
-    
-#      anova(doca.adult.why.caught.full, doca.adult.why.caught.null, test="LRT")
-
-    ## conditional response
-#    doca.adult.why.conditional <- subset(doca.adult.why, category == "Conditional")
-#    doca.adult.why.conditional.full <- glmmTMB(coding ~ format.type + (1|subjectid), 
-#                                               family = binomial, data = doca.adult.why.conditional)
-    
-#    doca.adult.why.conditional.null <- glmmTMB(coding ~ (1|subjectid), 
-#                                               family = binomial, data = doca.adult.why.conditional)
-    
-#      anova(doca.adult.why.conditional.full, doca.adult.why.conditional.null, test="LRT")
-#      summary(doca.adult.why.conditional.full)
+# partial eta squared - effect size for items (model 1)
+eta_squared(doca.adult.full, doca.adult.m1)
 ```
 
 ## Discussion
@@ -469,3 +374,7 @@ Open the discussion section with a paragraph summarizing the primary result from
 ### Commentary
 
 Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis, (b) assessment of the meaning of the replication (or not) - e.g., for a failure to replicate, are the differences between original and present study ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the replication attempt. None of these need to be long.
+
+```{r}
+print(sessionInfo())
+```
