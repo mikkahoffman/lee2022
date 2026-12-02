@@ -91,13 +91,13 @@ Differences in analysis plan: As the original study was collected before generat
 
 ### Methods Addendum (Post Data Collection)
 
-You can comment this section out prior to final report with data collection.
-
 #### Actual Sample
 
-Sample size, demographics, data exclusions based on rules spelled out in analysis plan
+I received data from N=99 participants; N=21 did not submit complete data, and were excluded. The final dataset had a sample size of N=78 Because I pre-registered a sample size of N=60, I conducted my analyses with the first 60 responses I received. Analyses with the full sample of N=78 can be found in the exploratory analyses section of this report. As preregistered, no demographics information was collected from participants. The participant ages provided by SONA reveal that the mean age of participants was 21.4 years old (SD = 3.2, range = 18-41). Participants were excluded who did not answer all questions (n=21). I also intended to exclude participants who did not pass the attention check or honesty check question, but all participants passed these checks.
 
 #### Differences from pre-data collection methods plan
+
+There were no differences from the pre-data collection methods plan. The data analysis differed from the original plan detailed above. The main confirmatory analyses are the same as what was planned, but the exploratory analyses differed in a few ways. Firstly, I did not analyze the open-ended responses for this report. Secondly, because I collected more participants than I had planned, my main analyses were done using only the first 60 responses. I repeated these analyses with the full data set in the Exploratory Analyses section of this report.
 
 Any differences from what was described as the original plan, or “none”.
 
@@ -129,6 +129,7 @@ here::i_am("writeup/Replication Report Template.qmd")
 #### read and combine into one dataframe
  data <- read_csv(files)
  
+#### explore participant condition assignment, time, age
  # check how many participants were in each condition
  table(data$condition)
  
@@ -141,7 +142,15 @@ here::i_am("writeup/Replication Report Template.qmd")
    summarise(mean = mean(time_minutes),
              sd = sd(time_minutes))
      
- #### Data exclusion / filtering
+#look at participant ages (all participants from sona)
+ ages <- read.csv(here("data/ages.csv"))
+ ages <- ages |>
+   summarise(mean = mean(age),
+             sd = sd(age),
+             min = min(age),
+             max = max(age))
+  
+#### Data exclusion / filtering
 
 # check for attention check, AI check answers, and participants who didn't rate all scenarios and exclude those who didn't pass
  participant_exclusions_incomplete <- data |> 
@@ -153,18 +162,19 @@ here::i_am("writeup/Replication Report Template.qmd")
   filter(attention_check_response != 1 | honesty_response != "no")
 
  data <- data |> 
-   filter(!subject_id %in% participant_exclusions_incomplete$subject_id, # exclude using the lists above (review2)
+   filter(!subject_id %in% participant_exclusions_incomplete$subject_id, # exclude using the lists above
           !subject_id %in% participant_exclusions_checks$subject_id) #exclude participants that failed checks
 
-#### tidy up dataframe - select only relevant columns and responses
+#### Tidy up data - select only relevant columns and responses
  data <- data |> 
    select(subject_id, item_id, item, format_type, rating, justification) |> #select only relevant variables
     filter(!is.na(rating)) 
  data_rows <- nrow(data)
-#### Prepare data for analysis
-# create one data frame for ratings with 6 original vignettes, and one with all 8 vignettes
  
-data_replication <- data |> 
+#### Prepare data for analysis
+ 
+# create one data frame for ratings with 6 original vignettes, and one with all 8 vignettes
+data_replication <- data |> #replication data frame (60 participants, 6 items)
   filter(item!="kidphoto",
          item!="adultphoto") |> 
   select(-justification)
@@ -172,22 +182,61 @@ replication_rows <-nrow(data_replication)
 
 assert_that((data_rows/8) == (replication_rows/6)) #check that number of rows is correct
 
-data_exploratory <- data |> 
+data_exploratory <- data |> # exploratory data frame (60 participants, include 2 exploratory vignettes)
   select(-justification)
 
-assert_that(is.double(data_exploratory$rating))
+assert_that(is.double(data_exploratory$rating)) #check that rating is double
 
 #check number of responses to each item
 item_counts <- data_replication |> 
   group_by(item_id) |> 
   count(item_id)
 
-# create another data frame for justifications, including subject ID, format, item, category, answer, and code
-# import data after hand coding
+------------------- # Exploratory (N=78) data ---------------------------------------------
+
+#load exploratory data (full data set, N=78)
+n78_files <- list.files(path = here("data/full_data"), pattern = "\\.csv$", full.names = TRUE)
+
+#### read and combine into one dataframe
+n78_data <- read_csv(n78_files)
+
+#apply same cleaning as above
+
+# check for attention check, AI check answers, and participants who didn't rate all scenarios and exclude those who didn't pass
+n78_participant_exclusions_incomplete <- n78_data |> 
+  filter(!is.na(item)) |>   #filter only for item rating trials
+  filter(is.na(rating)) #identifies participants that did not complete a trial - these participants will then be excluded 
+n78_participant_exclusions_checks <- n78_data |> #identify participants that did not answer correctly to the attention check or that did not say no to having used AI - exclude these subject_ids
+  filter(item_id == "attention_check" | item_id == "honesty_check")
+n78_participant_exclusions_checks <- n78_participant_exclusions_checks |> 
+  filter(attention_check_response != 1 | honesty_response != "no")
+
+n78_data <- n78_data |> 
+  filter(!subject_id %in% n78_participant_exclusions_incomplete$subject_id, # exclude using the lists above
+         !subject_id %in% n78_participant_exclusions_checks$subject_id) #exclude participants that failed checks
+
+#### Tidy up data - select only relevant columns and responses
+  n78_data <- n78_data |> 
+    select(subject_id, item_id, item, format_type, rating, justification) |> #select only relevant variables
+    filter(!is.na(rating)) 
+  n78_data_rows <- nrow(n78_data)
+
+#### Prepare data for analysis
+  
+  # create one data frame for ratings with 6 original vignettes, and one with all 8 vignettes
+  n78_data_replication <- n78_data |> #replication data frame (60 participants, 6 items)
+    filter(item!="kidphoto",
+           item!="adultphoto") |> 
+    select(-justification)
+  n78_replication_rows <-nrow(n78_data_replication)
+
+  n78_data_exploratory <- n78_data |> # exploratory data frame (60 participants, include 2 exploratory vignettes)
+  select(-justification)
 ```
 
 ```{r}
-#sanity check visualizations of data
+####sanity check/exploratory visualizations of data
+
 #number of responses per item
 ggplot(data=data_replication)+
   geom_histogram(aes(x=item_id), alpha=0.5, stat="count")+
@@ -201,7 +250,6 @@ ggplot(data=data_replication)+
   theme_classic()+
   theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
   
-
 #jitter plot by item and format
 ggplot(data = data_replication, aes(y=rating, x=item))+
   geom_jitter(aes(color=format_type))+
@@ -216,24 +264,7 @@ ggplot(data = data_replication, aes(y=rating, x=item))+
   theme(legend.position = "none")+
   theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 
-#jitter plot by item and format - exploratory data included
-data_exploratory |> 
-  mutate(item = factor(item,
-                          levels = c("book", "drawing", "game", "music", "movie", "photo", "adultphoto", "kidphoto"))) |> 
-ggplot(aes(y=rating, x=item))+
-  geom_jitter(aes(color=format_type))+
-  stat_summary(fun = "mean",
-               geom = "point",
-               size=3)+
-  stat_summary(fun.data = "mean_cl_boot",
-               geom = "errorbar")+
-  theme_classic()+
-  facet_grid(~format_type)+
-  labs(x = "Item", y = "Rating", title = "Ratings by Item and Format (Exploratory vignettes included)")+
-  theme(legend.position = "none")+
-  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
-
-#look at data by item and format
+#jitter plot of data by item and format
 data_replication |> 
 ggplot(aes(x=format_type, y=rating))+
   geom_jitter(aes(color=format_type), alpha = 0.5)+
@@ -250,29 +281,16 @@ ggplot(aes(x=format_type, y=rating))+
     "nondigital" = "Physical"))+
     theme(legend.position = "none")
 
-#look at data by item and format (include exploratory)
-ggplot(data=data_exploratory, aes(x=format_type, y=rating))+
-  geom_jitter(aes(color=format_type), alpha = 0.5)+
-  stat_summary(fun = "mean", geom = "point", size = 2)+
-  stat_summary(fun.data = "mean_cl_boot", geom = "errorbar", width = 0.12)+
-  facet_wrap(~item)+
-  geom_hline(yintercept = 0, linetype = "dashed")+
-  theme(legend.position = "none")+
-  theme_classic()+
-  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))+
-  labs(x="Format Type", y="Rating", title = "Ratings by Item and Format (Exploratory vignettes included)")+
-  scale_x_discrete(labels = c(
-    "digital" = "Digital",
-    "nondigital" = "Physical"))+
-    theme(legend.position = "none")
-
 #look at just item ratings
 ggplot(data = data_replication, aes(x=item, y=rating))+
   geom_jitter(alpha=0.5, aes(color=item))+
   stat_summary(fun="mean", geom="point", size=5)+
   stat_summary(fun.data = "mean_cl_boot", geom="errorbar", width = 0.12)+
   theme_classic()+
-  theme(legend.position = "none")
+  theme(legend.position = "none")+
+  labs(x = "Item", y="How okay is it to take the item?")+
+  scale_y_continuous(breaks = c(-2, -1, 0, 1, 2),
+    labels = c("-2 (Totally Not Okay)", "-1", "0 (Neutral)", "1", "2 (Totally Okay)"))
   
 ```
 
@@ -303,12 +321,12 @@ doca.adult.m2 <- update(doca.adult.full, ~ . -format_type:item -item)
   summary(doca.adult.m2) ## final model
 ```
 
-*Side-by-side graph with original graph is ideal here* 
+*Side-by-side graph with original graph:*
+
 ```{r orig-fig}
 library(knitr)
 knitr::include_graphics(here('writeup','lee2022_figure2A.png'))
 ```
-
 
 ```{r}
 #reproducing visualization
@@ -329,6 +347,11 @@ ggplot(data = data_replication_summary, aes(x=format_type, y=mean))+
     "digital" = "Digital",
     "nondigital" = "Physical"))
 
+```
+
+"Improved" visualization of main finding:
+
+```{r}
 # attempt at an "improved" version
 ggplot(data=data_replication, aes(x=format_type, y=rating))+
   geom_jitter(alpha=0.5, aes(color=format_type))+
@@ -343,12 +366,11 @@ ggplot(data=data_replication, aes(x=format_type, y=rating))+
     "nondigital" = "Physical"))+
   scale_y_continuous(breaks = c(-2, -1, 0, 1, 2),
     labels = c("-2 (Totally Not Okay)", "-1", "0 (Neutral)", "1", "2 (Totally Okay)"))
-
 ```
 
 ### Exploratory analyses
 
-One-sided t-test comparing digital and nondigital ratings to a neutral valence of 0:
+One-sided t-test comparing digital and non-digital ratings to a neutral valence of 0:
 ```{r}
 # do ratings differ from neutral? 
 doca.adult.digital <- subset(data_replication, format_type == "digital")
@@ -360,9 +382,135 @@ t.test(doca.adult.nondigital$rating, mu=0)
 cohens_d(doca.adult.nondigital$rating, mu=0)
 ```
 
+Effect size for main effect of item: 
 ```{r}
-# partial eta squared - effect size for items (model 1)
+# partial eta squared - effect size for main effect of item (model 1)
 eta_squared(doca.adult.full, doca.adult.m1)
+```
+
+Repeated analyses with full 8 vignettes:
+```{r}
+#### Main confirmatory analyses with all 8 vignettes:
+doca.adult.full.exploratory <- lmer(rating ~ format_type*item + (1|subject_id),  
+                        data = data_exploratory, REML=FALSE, na.action=na.omit) 
+
+doca.adult.null.exploratory <- lmer(rating ~ (1|subject_id), data = data_exploratory, REML=FALSE, na.action=na.omit) #null model with only participant id as a random effect
+  anova(doca.adult.full.exploratory, doca.adult.null.exploratory) #likelihood ratio test
+  drop1(doca.adult.full.exploratory, test="Chisq")
+  
+doca.adult.m1.exploratory <- update(doca.adult.full.exploratory, ~ . -format_type:item)
+  anova(doca.adult.full.exploratory, doca.adult.m1.exploratory)
+  drop1(doca.adult.m1.exploratory, test="Chisq") 
+  eta_squared(doca.adult.full.exploratory, doca.adult.m1.exploratory) 
+ 
+doca.adult.m2.exploratory <- update(doca.adult.full.exploratory, ~ . -format_type:item -item)
+  anova(doca.adult.m2.exploratory, doca.adult.m1.exploratory) 
+  drop1(doca.adult.m2.exploratory, test="Chisq")
+  
+  summary(doca.adult.m2.exploratory) ## final model
+  
+# visualization
+ggplot(data=data_exploratory, aes(x=format_type, y=rating))+
+  geom_jitter(alpha=0.5, aes(color=format_type))+
+  stat_summary(fun = "mean", geom = "point", size = 3)+
+  stat_summary(fun.data = "mean_cl_boot", geom="errorbar", width=0.2, aes(color=format_type))+
+  theme_classic()+
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(x = "Format Type", y = "How okay it is to take the item?", title = "Evaluations in Adults (Exploratory vignettes included)")+
+  theme(legend.position = "none")+
+    scale_x_discrete(labels = c(
+    "digital" = "Digital",
+    "nondigital" = "Physical"))+
+  scale_y_continuous(breaks = c(-2, -1, 0, 1, 2),
+    labels = c("-2 (Totally Not Okay)", "-1", "0 (Neutral)", "1", "2 (Totally Okay)"))
+
+#### follow up t-test to determine if ratings differ from neutral with all 8 vignettes
+doca.adult.digital.exploratory <- subset(data_exploratory, format_type == "digital")
+doca.adult.nondigital.exploratory <- subset(data_exploratory, format_type == "nondigital")
+
+t.test(doca.adult.digital.exploratory$rating, mu=0) 
+cohens_d(doca.adult.digital.exploratory$rating, mu=0) 
+t.test(doca.adult.nondigital.exploratory$rating, mu=0) 
+cohens_d(doca.adult.nondigital.exploratory$rating, mu=0)
+  
+#jitter plots of formats across items 
+ggplot(data=data_exploratory, aes(x=format_type, y=rating))+
+  geom_jitter(aes(color=format_type), alpha = 0.5)+
+  stat_summary(fun = "mean", geom = "point", size = 2)+
+  stat_summary(fun.data = "mean_cl_boot", geom = "errorbar", width = 0.12)+
+  facet_wrap(~item)+
+  geom_hline(yintercept = 0, linetype = "dashed")+
+  theme(legend.position = "none")+
+  theme_classic()+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))+
+  labs(x="Format Type", y="Rating", title = "Ratings by Item and Format (Exploratory vignettes included)")+
+  scale_x_discrete(labels = c(
+    "digital" = "Digital",
+    "nondigital" = "Physical"))+
+    theme(legend.position = "none")
+
+#jitter plot of items across formats 
+data_exploratory |> 
+  mutate(item = factor(item,
+                          levels = c("book", "drawing", "game", "music", "movie", "photo", "adultphoto", "kidphoto"))) |> 
+ggplot(aes(y=rating, x=item))+
+  geom_jitter(aes(color=format_type))+
+  stat_summary(fun = "mean",
+               geom = "point",
+               size=3)+
+  stat_summary(fun.data = "mean_cl_boot",
+               geom = "errorbar")+
+  theme_classic()+
+  facet_grid(~format_type)+
+  labs(x = "Item", y = "Rating", title = "Ratings by Item and Format (Exploratory vignettes included)")+
+  theme(legend.position = "none")+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
+```
+
+Repeated replication analyses with full N=78 dataset: 
+```{r}
+#### Main confirmatory analyses with N=78:
+doca.adult.full.n78 <- lmer(rating ~ format_type*item + (1|subject_id),  
+                        data = n78_data_replication, REML=FALSE, na.action=na.omit) 
+
+doca.adult.null.n78 <- lmer(rating ~ (1|subject_id), data = n78_data_replication, REML=FALSE, na.action=na.omit) #null model with only participant id as a random effect
+  anova(doca.adult.full.n78, doca.adult.null.n78) #likelihood ratio test
+  drop1(doca.adult.full.n78, test="Chisq")
+  
+doca.adult.m1.n78 <- update(doca.adult.full.n78, ~ . -format_type:item)
+  anova(doca.adult.full.n78, doca.adult.m1.n78)
+  drop1(doca.adult.m1.n78, test="Chisq") 
+  eta_squared(doca.adult.full.n78, doca.adult.m1.n78) 
+ 
+doca.adult.m2.n78 <- update(doca.adult.full.n78, ~ . -format_type:item -item)
+  anova(doca.adult.m2.n78, doca.adult.m1.n78) 
+  drop1(doca.adult.m2.n78, test="Chisq")
+  
+  summary(doca.adult.m2.n78) ## final model
+  
+# visualization
+ggplot(data=n78_data_replication, aes(x=format_type, y=rating))+
+  geom_jitter(alpha=0.5, aes(color=format_type))+
+  stat_summary(fun = "mean", geom = "point", size = 3)+
+  stat_summary(fun.data = "mean_cl_boot", geom="errorbar", width=0.2, aes(color=format_type))+
+  theme_classic()+
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(x = "Format Type", y = "How okay it is to take the item?", title = "Evaluations in Adults (N=78)")+
+  theme(legend.position = "none")+
+    scale_x_discrete(labels = c(
+    "digital" = "Digital",
+    "nondigital" = "Physical"))+
+  scale_y_continuous(breaks = c(-2, -1, 0, 1, 2),
+    labels = c("-2 (Totally Not Okay)", "-1", "0 (Neutral)", "1", "2 (Totally Okay)"))
+
+#### follow up t-test to determine if ratings differ from neutral
+doca.adult.digital.n78 <- subset(n78_data_replication, format_type == "digital")
+doca.adult.nondigital.n78 <- subset(n78_data_replication, format_type == "nondigital")
+
+t.test(doca.adult.digital.n78$rating, mu=0) 
+cohens_d(doca.adult.digital.n78$rating, mu=0) 
+t.test(doca.adult.nondigital.n78$rating, mu=0) 
+cohens_d(doca.adult.nondigital.n78$rating, mu=0)
 ```
 
 ## Discussion
@@ -371,9 +519,13 @@ eta_squared(doca.adult.full, doca.adult.m1)
 
 Open the discussion section with a paragraph summarizing the primary result from the confirmatory analysis and the assessment of whether it replicated, partially replicated, or failed to replicate the original result.
 
+
+
 ### Commentary
 
 Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis, (b) assessment of the meaning of the replication (or not) - e.g., for a failure to replicate, are the differences between original and present study ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the replication attempt. None of these need to be long.
+
+
 
 ```{r}
 print(sessionInfo())
