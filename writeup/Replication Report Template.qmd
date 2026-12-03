@@ -14,7 +14,7 @@ format:
 
 <!--[No abstract is needed.]  Each replication project will have a straightforward, no frills report of the study and results.  These reports will be publicly available as supplementary material for the aggregate report(s) of the project as a whole.  Also, to maximize project integrity, the intro and methods will be written and critiqued in advance of data collection.  Introductions can be just 1-2 paragraphs clarifying the main idea of the original study, the target finding for replication, and any other essential information. You will likely contact the authors of the original study, so this should be professional and forward facing. It will NOT have a literature review -- that is in the original publication. You can write both the introduction and the methods in past tense.  -->
 
-The experiment I have chosen was conducted by Lee and Gelman (2022) to investigate whether, for children and adults, behaviors that are seen as violations of property rights when referring to physical property are similarly viewed as violations when referring to digital property. Since data will be collected via SONA, I am proposing replicating only the adult sample from this study. In this experiment, adults and children rated how okay/not okay the actions of a character were after hearing stories about a person who downloaded a digital file that did not belong to them versus a person who took a physical item that did not belong to them. I am focusing on the result that adults found downloading a digital item to be more acceptable than taking a physical item (children’s pattern of evaluations looked very similar to adults’); the authors tested this finding using a linear mixed model. They found a significant main effect of format type, LRT, 𝛘2(1) = 194.2, b= -1.46, SE = 0.09, p \<.001. The authors also conducted one-sample t tests (two-tailed) to test whether participants' ratings differed significantly from a neutral valence (0); I will also replicate this test with my data. They found that adults rated taking a physical item negatively when compared to neutral, t(179) = -19.74, p\<.001, and rated taking a digital item neutrally, t(179) = 1.62, p \>.10. I have run their code and successfully reproduce these numbers using their data.
+The experiment I have chosen was conducted by Lee and Gelman (2022) to investigate whether, for children and adults, behaviors that are seen as violations of property rights when referring to physical property are similarly viewed as violations when referring to digital property. Since data will be collected via SONA, I am proposing replicating only the adult sample from this study. In this experiment, adults and children rated how okay/not okay the actions of a character were after hearing stories about a person who downloaded a digital file that did not belong to them versus a person who took a physical item that did not belong to them. I am focusing on the result that adults found downloading a digital item to be more acceptable than taking a physical item (children’s pattern of evaluations looked very similar to adults’); the authors tested this finding using a linear mixed model. They found a significant main effect of format type, LRT, $\chi$^2^(1) = 194.2, *b*= -1.46, *SE* = 0.09, *p* \<.001. The authors also conducted one-sample *t*-tests (two-tailed) to test whether participants' ratings differed significantly from a neutral valence (0); I will also replicate this test with my data. They found that adults rated taking a physical item negatively when compared to neutral, *t*(179) = -19.74, *p*\<.001, and rated taking a digital item neutrally, *t*(179) = 1.62, *p* \>.10. I have run their code and successfully reproduce these numbers using their data.
 
 Additionally, since SONA studies must be 30 minutes, I am also going to ask participants an open ended question justifying their choice. This was included in the original study (“What made you think so? Describe your reason below.”), and the coding scheme the authors used is included in the paper.
 
@@ -32,7 +32,7 @@ Link to repository: <https://github.com/mikkahoffman/lee2022.git> Link to paper:
 
 ### Power Analysis
 
-At the instructors' recommendation, I calculated the original effect size for the one-sampled t-test comparing adult non-digital ratings to a neutral valence of 0. The calculated effect size was d = -1.64 (95% CI \[-2.03, -1.25\]). Using this effect size, I calculated that original experiment had 100% power. I thus decided to use the original sample size of N=60 for my replication.
+At the instructors' recommendation, I calculated the original effect size for the one-sample *t*-test comparing adult non-digital ratings to a neutral valence of 0. The calculated effect size was *d* = -1.64 (95% CI \[-2.03, -1.25\]). Using this effect size, I calculated that original experiment had 100% power. I thus decided to use the original sample size of N=60 for my replication.
 
 ```{r}
 library(pwr)
@@ -73,11 +73,11 @@ Raw data will be cleaned to remove identifiable and irrelevant data and will yie
 
 **Clarify key analysis of interest here** The key analysis of interest is the likelihood ratio test probing the main effect of format type in the linear mixed model.
 
-"All statistical analyses were conducted with R statistical software (R Version 4.1.1; R Core Team, 2021). We analyzed ratings with a linear mixed model (LMM) using the R package ‘‘lme4” (Bates et al., 2015) and analyzed justifications with a generalized linear mixed model (GLMM) using the R package ‘‘glmmTMB” (Brooks et al., 2017). Our full LMMs on ratings included format type, item type, children’s age in months \[not relevant for this study\], and all interactions among the variables as fixed effects and participant identity (ID) as a random effect. Our full GLMMs on justification included format type, coding category, and the interaction between the variables as fixed effects and participant ID as a random effect. We first compared the full model with a null model that included only participant ID as a random intercept. If the full model provided a significantly better fit to the data than the null model, we then conducted hypothesis-driven tests to examine the role of individual predictors by sequentially dropping them from the full model and assessed changes in model fit using likelihood ratio tests (LRTs)."
+"All statistical analyses were conducted with R statistical software (R Version 4.1.1; R Core Team, 2021). We analyzed ratings with a linear mixed model (LMM) using the R package "lme4” (Bates et al., 2015) and analyzed justifications with a generalized linear mixed model (GLMM) using the R package "glmmTMB” (Brooks et al., 2017). Our full LMMs on ratings included format type, item type, children’s age in months \[not relevant for this study\], and all interactions among the variables as fixed effects and participant identity (ID) as a random effect. Our full GLMMs on justification included format type, coding category, and the interaction between the variables as fixed effects and participant ID as a random effect. We first compared the full model with a null model that included only participant ID as a random intercept. If the full model provided a significantly better fit to the data than the null model, we then conducted hypothesis-driven tests to examine the role of individual predictors by sequentially dropping them from the full model and assessed changes in model fit using likelihood ratio tests (LRTs)."
 
 To replicate the original analyses, these analyses will be run just on the original 6 vignettes.
 
-Additional analyses: I will also conduct follow-up one-sample t-tests (two-tailed) "to examine whether ratings differed significantly from a neutral valence of 0." I also will analyze the justifications provided using the plan detailed above. I will also repeat the analyses detailed above with the full 8 vignettes to explore the effect of the two new vignettes.
+Additional analyses: I will also conduct follow-up one-sample *t*-tests (two-tailed) "to examine whether ratings differed significantly from a neutral valence of 0." I also will analyze the justifications provided using the plan detailed above. I will also repeat the analyses detailed above with the full 8 vignettes to explore the effect of the two new vignettes.
 
 ### Differences from Original Study
 
@@ -93,13 +93,11 @@ Differences in analysis plan: As the original study was collected before generat
 
 #### Actual Sample
 
-I received data from N=99 participants; N=21 did not submit complete data, and were excluded. The final dataset had a sample size of N=78 Because I pre-registered a sample size of N=60, I conducted my analyses with the first 60 responses I received. Analyses with the full sample of N=78 can be found in the exploratory analyses section of this report. As preregistered, no demographics information was collected from participants. The participant ages provided by SONA reveal that the mean age of participants was 21.4 years old (SD = 3.2, range = 18-41). Participants were excluded who did not answer all questions (n=21). I also intended to exclude participants who did not pass the attention check or honesty check question, but all participants passed these checks.
+I received data from N=99 participants; N=21 did not submit complete data, and were excluded. I also intended to exclude participants who did not pass the attention check or honesty check question, but all participants passed these checks. The final dataset had a sample size of N=78. Because I pre-registered a sample size of N=60, I conducted my analyses with the first 60 responses I received. Analyses with the full sample of N=78 can be found in the Exploratory Analyses section of this report. As preregistered, no demographics information was collected from participants. The participant ages provided by SONA reveal that the mean age of participants was 21.4 years old (SD = 3.2, range = 18-41). Note that participant age data included an additional 6 participants who were included in pilot testing only, since I could not identify which participants were pilot participants due to not storing SONA IDs.
 
 #### Differences from pre-data collection methods plan
 
-There were no differences from the pre-data collection methods plan. The data analysis differed from the original plan detailed above. The main confirmatory analyses are the same as what was planned, but the exploratory analyses differed in a few ways. Firstly, I did not analyze the open-ended responses for this report. Secondly, because I collected more participants than I had planned, my main analyses were done using only the first 60 responses. I repeated these analyses with the full data set in the Exploratory Analyses section of this report.
-
-Any differences from what was described as the original plan, or “none”.
+Although the main confirmatory analyses are the same as what was planned, the exploratory analyses differed in a few ways from what was detailed in the analysis plan above. Firstly, I did not analyze the open-ended responses for this report. Secondly, because I collected more participants than I had planned, my main analyses were done using only the first 60 responses. I repeated these analyses with the full N=78 data set in the Exploratory Analyses section of this report.
 
 ## Results
 
@@ -114,7 +112,6 @@ Data preparation following the analysis plan.
 library(tidyverse)
 library(data.table)
 library(lme4)
-library(glmmTMB)
 library(readr)
 library(effectsize)
 library(here)
@@ -142,8 +139,8 @@ here::i_am("writeup/Replication Report Template.qmd")
    summarise(mean = mean(time_minutes),
              sd = sd(time_minutes))
      
-#look at participant ages (all participants from sona)
- ages <- read.csv(here("data/ages.csv"))
+#look at participant ages (all participants from sona, including pilot participants)
+ ages <- read.csv(here("data/ages.csv")) 
  ages <- ages |>
    summarise(mean = mean(age),
              sd = sd(age),
@@ -191,47 +188,6 @@ assert_that(is.double(data_exploratory$rating)) #check that rating is double
 item_counts <- data_replication |> 
   group_by(item_id) |> 
   count(item_id)
-
-------------------- # Exploratory (N=78) data ---------------------------------------------
-
-#load exploratory data (full data set, N=78)
-n78_files <- list.files(path = here("data/full_data"), pattern = "\\.csv$", full.names = TRUE)
-
-#### read and combine into one dataframe
-n78_data <- read_csv(n78_files)
-
-#apply same cleaning as above
-
-# check for attention check, AI check answers, and participants who didn't rate all scenarios and exclude those who didn't pass
-n78_participant_exclusions_incomplete <- n78_data |> 
-  filter(!is.na(item)) |>   #filter only for item rating trials
-  filter(is.na(rating)) #identifies participants that did not complete a trial - these participants will then be excluded 
-n78_participant_exclusions_checks <- n78_data |> #identify participants that did not answer correctly to the attention check or that did not say no to having used AI - exclude these subject_ids
-  filter(item_id == "attention_check" | item_id == "honesty_check")
-n78_participant_exclusions_checks <- n78_participant_exclusions_checks |> 
-  filter(attention_check_response != 1 | honesty_response != "no")
-
-n78_data <- n78_data |> 
-  filter(!subject_id %in% n78_participant_exclusions_incomplete$subject_id, # exclude using the lists above
-         !subject_id %in% n78_participant_exclusions_checks$subject_id) #exclude participants that failed checks
-
-#### Tidy up data - select only relevant columns and responses
-  n78_data <- n78_data |> 
-    select(subject_id, item_id, item, format_type, rating, justification) |> #select only relevant variables
-    filter(!is.na(rating)) 
-  n78_data_rows <- nrow(n78_data)
-
-#### Prepare data for analysis
-  
-  # create one data frame for ratings with 6 original vignettes, and one with all 8 vignettes
-  n78_data_replication <- n78_data |> #replication data frame (60 participants, 6 items)
-    filter(item!="kidphoto",
-           item!="adultphoto") |> 
-    select(-justification)
-  n78_replication_rows <-nrow(n78_data_replication)
-
-  n78_data_exploratory <- n78_data |> # exploratory data frame (60 participants, include 2 exploratory vignettes)
-  select(-justification)
 ```
 
 ```{r}
@@ -298,25 +254,25 @@ ggplot(data = data_replication, aes(x=item, y=rating))+
 
 <!-- The analyses as specified in the analysis plan. -->
 
-Copied from original paper's analyses:
+Copied from original paper's analyses, with interpretation help from Claude (Sonnet 5.5):
 
 ```{r}
 doca.adult.full <- lmer(rating ~ format_type*item + (1|subject_id),  
                         data = data_replication, REML=FALSE, na.action=na.omit) #full model testing main effects and interaction of format type and item type on rating, with subject id as a random effect 
 
 doca.adult.null <- lmer(rating ~ (1|subject_id), data = data_replication, REML=FALSE, na.action=na.omit) #null model with only participant id as a random effect
-  anova(doca.adult.full, doca.adult.null) #likelihood ratio test
-  drop1(doca.adult.full, test="Chisq")
+  anova(doca.adult.full, doca.adult.null) #likelihood ratio test - significant result means full model fits better than null
+  drop1(doca.adult.full, test="Chisq") #drops each term from the model one at a time and tests change in fit with a chisq LRT
   
 #If the full model provided a significantly better fit to the data than the null model, we then conducted hypothesis-driven tests to examine the role of individual predictors by sequentially dropping them from the full model and assessed changes in model fit using likelihood ratio tests (LRTs).  
   
-doca.adult.m1 <- update(doca.adult.full, ~ . -format_type:item)
-  anova(doca.adult.full, doca.adult.m1)
-  drop1(doca.adult.m1, test="Chisq")
+doca.adult.m1 <- update(doca.adult.full, ~ . -format_type:item) #refits the model with a modified formula - keep everything but drop the interaction
+  anova(doca.adult.full, doca.adult.m1) #LRT for the interaction (does allowing the format effect to differ by item improve fit?)
+  drop1(doca.adult.m1, test="Chisq") #tests each main effect
  
-doca.adult.m2 <- update(doca.adult.full, ~ . -format_type:item -item)
-  anova(doca.adult.m2, doca.adult.m1) 
-  drop1(doca.adult.m2, test="Chisq")
+doca.adult.m2 <- update(doca.adult.full, ~ . -format_type:item -item) #removes both interaction and item
+  anova(doca.adult.m2, doca.adult.m1) #LRT for item (does adding item to a format only model improve fit? - yes)
+  drop1(doca.adult.m2, test="Chisq") #tests main effect of format type 
   
   summary(doca.adult.m2) ## final model
 ```
@@ -370,7 +326,8 @@ ggplot(data=data_replication, aes(x=format_type, y=rating))+
 
 ### Exploratory analyses
 
-One-sided t-test comparing digital and non-digital ratings to a neutral valence of 0:
+#### One-sided t-test comparing digital and non-digital ratings to a neutral valence of 0:
+
 ```{r}
 # do ratings differ from neutral? 
 doca.adult.digital <- subset(data_replication, format_type == "digital")
@@ -382,13 +339,100 @@ t.test(doca.adult.nondigital$rating, mu=0)
 cohens_d(doca.adult.nondigital$rating, mu=0)
 ```
 
-Effect size for main effect of item: 
+#### Effect size for main effect of item:
+
 ```{r}
 # partial eta squared - effect size for main effect of item (model 1)
 eta_squared(doca.adult.full, doca.adult.m1)
 ```
 
-Repeated analyses with full 8 vignettes:
+#### Repeated replication analyses with full N=78 dataset:
+
+```{r}
+# Load exploratory (N=78) data
+
+#load exploratory data (full data set, N=78)
+n78_files <- list.files(path = here("data/full_data"), pattern = "\\.csv$", full.names = TRUE)
+
+#### read and combine into one dataframe
+n78_data <- read_csv(n78_files)
+
+#apply same cleaning as above
+
+# check for attention check, AI check answers, and participants who didn't rate all scenarios and exclude those who didn't pass
+n78_participant_exclusions_incomplete <- n78_data |> 
+  filter(!is.na(item)) |>   #filter only for item rating trials
+  filter(is.na(rating)) #identifies participants that did not complete a trial - these participants will then be excluded 
+n78_participant_exclusions_checks <- n78_data |> #identify participants that did not answer correctly to the attention check or that did not say no to having used AI - exclude these subject_ids
+  filter(item_id == "attention_check" | item_id == "honesty_check")
+n78_participant_exclusions_checks <- n78_participant_exclusions_checks |> 
+  filter(attention_check_response != 1 | honesty_response != "no")
+
+n78_data <- n78_data |> 
+  filter(!subject_id %in% n78_participant_exclusions_incomplete$subject_id, # exclude using the lists above
+         !subject_id %in% n78_participant_exclusions_checks$subject_id) #exclude participants that failed checks
+
+#### Tidy up data - select only relevant columns and responses
+  n78_data <- n78_data |> 
+    select(subject_id, item_id, item, format_type, rating, justification) |> #select only relevant variables
+    filter(!is.na(rating)) 
+  n78_data_rows <- nrow(n78_data)
+
+#### Prepare data for analysis
+  
+  # create one data frame for ratings with 6 original vignettes
+  n78_data_replication <- n78_data |> #replication data frame (78 participants, 6 items)
+    filter(item!="kidphoto",
+           item!="adultphoto") |> 
+    select(-justification)
+  n78_replication_rows <-nrow(n78_data_replication)
+
+#### Main confirmatory analyses with N=78:
+doca.adult.full.n78 <- lmer(rating ~ format_type*item + (1|subject_id),  
+                        data = n78_data_replication, REML=FALSE, na.action=na.omit) 
+
+doca.adult.null.n78 <- lmer(rating ~ (1|subject_id), data = n78_data_replication, REML=FALSE, na.action=na.omit) #null model with only participant id as a random effect
+  anova(doca.adult.full.n78, doca.adult.null.n78) #likelihood ratio test
+  drop1(doca.adult.full.n78, test="Chisq")
+  
+doca.adult.m1.n78 <- update(doca.adult.full.n78, ~ . -format_type:item)
+  anova(doca.adult.full.n78, doca.adult.m1.n78)
+  drop1(doca.adult.m1.n78, test="Chisq") 
+  eta_squared(doca.adult.full.n78, doca.adult.m1.n78) 
+ 
+doca.adult.m2.n78 <- update(doca.adult.full.n78, ~ . -format_type:item -item)
+  anova(doca.adult.m2.n78, doca.adult.m1.n78) 
+  drop1(doca.adult.m2.n78, test="Chisq")
+  
+  summary(doca.adult.m2.n78) ## final model
+  
+# visualization
+ggplot(data=n78_data_replication, aes(x=format_type, y=rating))+
+  geom_jitter(alpha=0.5, aes(color=format_type))+
+  stat_summary(fun = "mean", geom = "point", size = 3)+
+  stat_summary(fun.data = "mean_cl_boot", geom="errorbar", width=0.2, aes(color=format_type))+
+  theme_classic()+
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(x = "Format Type", y = "How okay it is to take the item?", title = "Evaluations in Adults (N=78)")+
+  theme(legend.position = "none")+
+    scale_x_discrete(labels = c(
+    "digital" = "Digital",
+    "nondigital" = "Physical"))+
+  scale_y_continuous(breaks = c(-2, -1, 0, 1, 2),
+    labels = c("-2 (Totally Not Okay)", "-1", "0 (Neutral)", "1", "2 (Totally Okay)"))
+
+#### follow up t-test to determine if ratings differ from neutral
+doca.adult.digital.n78 <- subset(n78_data_replication, format_type == "digital")
+doca.adult.nondigital.n78 <- subset(n78_data_replication, format_type == "nondigital")
+
+t.test(doca.adult.digital.n78$rating, mu=0) 
+cohens_d(doca.adult.digital.n78$rating, mu=0) 
+t.test(doca.adult.nondigital.n78$rating, mu=0) 
+cohens_d(doca.adult.nondigital.n78$rating, mu=0)
+```
+
+#### Repeated analyses with full 8 vignettes (adding in the 2 exploratory vignettes):
+
 ```{r}
 #### Main confirmatory analyses with all 8 vignettes:
 doca.adult.full.exploratory <- lmer(rating ~ format_type*item + (1|subject_id),  
@@ -467,65 +511,37 @@ ggplot(aes(y=rating, x=item))+
   theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 ```
 
-Repeated replication analyses with full N=78 dataset: 
-```{r}
-#### Main confirmatory analyses with N=78:
-doca.adult.full.n78 <- lmer(rating ~ format_type*item + (1|subject_id),  
-                        data = n78_data_replication, REML=FALSE, na.action=na.omit) 
-
-doca.adult.null.n78 <- lmer(rating ~ (1|subject_id), data = n78_data_replication, REML=FALSE, na.action=na.omit) #null model with only participant id as a random effect
-  anova(doca.adult.full.n78, doca.adult.null.n78) #likelihood ratio test
-  drop1(doca.adult.full.n78, test="Chisq")
-  
-doca.adult.m1.n78 <- update(doca.adult.full.n78, ~ . -format_type:item)
-  anova(doca.adult.full.n78, doca.adult.m1.n78)
-  drop1(doca.adult.m1.n78, test="Chisq") 
-  eta_squared(doca.adult.full.n78, doca.adult.m1.n78) 
- 
-doca.adult.m2.n78 <- update(doca.adult.full.n78, ~ . -format_type:item -item)
-  anova(doca.adult.m2.n78, doca.adult.m1.n78) 
-  drop1(doca.adult.m2.n78, test="Chisq")
-  
-  summary(doca.adult.m2.n78) ## final model
-  
-# visualization
-ggplot(data=n78_data_replication, aes(x=format_type, y=rating))+
-  geom_jitter(alpha=0.5, aes(color=format_type))+
-  stat_summary(fun = "mean", geom = "point", size = 3)+
-  stat_summary(fun.data = "mean_cl_boot", geom="errorbar", width=0.2, aes(color=format_type))+
-  theme_classic()+
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  labs(x = "Format Type", y = "How okay it is to take the item?", title = "Evaluations in Adults (N=78)")+
-  theme(legend.position = "none")+
-    scale_x_discrete(labels = c(
-    "digital" = "Digital",
-    "nondigital" = "Physical"))+
-  scale_y_continuous(breaks = c(-2, -1, 0, 1, 2),
-    labels = c("-2 (Totally Not Okay)", "-1", "0 (Neutral)", "1", "2 (Totally Okay)"))
-
-#### follow up t-test to determine if ratings differ from neutral
-doca.adult.digital.n78 <- subset(n78_data_replication, format_type == "digital")
-doca.adult.nondigital.n78 <- subset(n78_data_replication, format_type == "nondigital")
-
-t.test(doca.adult.digital.n78$rating, mu=0) 
-cohens_d(doca.adult.digital.n78$rating, mu=0) 
-t.test(doca.adult.nondigital.n78$rating, mu=0) 
-cohens_d(doca.adult.nondigital.n78$rating, mu=0)
-```
-
 ## Discussion
 
 ### Summary of Replication Attempt
 
-Open the discussion section with a paragraph summarizing the primary result from the confirmatory analysis and the assessment of whether it replicated, partially replicated, or failed to replicate the original result.
+**Main Result:**
 
-
+The primary result of interest for this replication was the finding that adults found downloading a digital item to be more acceptable than taking a physical item. This was evaluated using a likelihood ratio test on the main effect of format type in a linear mixed model. When running this with my data, I found a significant main effect of format type, LRT, $\chi$^2^(1) = 168.17, *b* = -1.23, *SE* = 0.08, *p* \<.001. When compared to the original main effect, LRT, $\chi$^2^(1) = 194.2, *b* = -1.46, *SE* = 0.09, *p* \<.001, it seems as though the primary result replicated. The effect is large, but slightly smaller than the original effect: the beta value tells us that the physical format is rated about 1.23 points lower than digital format on average.
 
 ### Commentary
 
-Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis, (b) assessment of the meaning of the replication (or not) - e.g., for a failure to replicate, are the differences between original and present study ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the replication attempt. None of these need to be long.
+**Follow-up Exploratory Results:**
 
+My exploratory analyses provide further support for the replication of the main finding of the paper. A follow-up one-sampled t-test comparing ratings for physical objects to a neutral valence of 0 provided further evidence that participants rated violations of ownership for physical objects significantly negatively, *t*(179) = -18.22, *p*\<.001. The Cohen's *d* for this test shows that this was a large effect, *d* = -1.36, 95% CI \[-1.56, -1.15\]. This is very similar to the t-test from the original paper, *t*(179) = -19.74, *p* \<.001. When I calculated the Cohen's *d* for this test using the original data, the effect size was large as well (slightly larger than mine, in fact), *d =* -1.47, 95% CI \[-1.68, -1.26\].
 
+Additionally, I ran my confirmatory analyses and follow-up *t*-test with a slightly larger data set (N=78), since I collected data from a few more participants than I had preregistered. The main effect of format type remained significant, LRT, $\chi$^2^(1) = 213.54, *b* = -1.20, *SE* = 0.07, *p* \<.001, as did the *t*-test comparing ratings for physical objects to a neutral valence of 0, *t*(233) = -22.38, *p*\<.001, *d* = -1.46, 95% CI \[-1.65, -1.28\].
+
+**Differences:**
+
+There were three primary differences from the original paper's results.
+
+- **Main effect of item**: With my data, the analysis used for the confirmatory analyses (which was copied from the original authors' script) found a significant main effect of item, LRT, $\chi$^2^(5) = 37.60, *p* \<.001. The effect size of this was medium sized, $\eta$^2^~p~ = 0.12, 95% CI (one-sided): \[0.06, 1.00\]. This main effect held up when run with my larger sample (N=78), LRT, $\chi$^2^(5) = 42.87, *p* \<.001. The effect size of this was also medium sized, $\eta$^2^~p~ = 0.10, 95% CI (one-sided): \[0.05, 1.00\].
+
+- **Significant *t*-test for digital items:** In the original paper, the authors found that evaluations of digital ratings did not differ from a neutral valence of 0, as assessed with a one-sample *t*-test comparing ratings to 0, *t*(179) = 1.62, *p* \>.10. When I ran this test with my data, I did find a significant result on this *t*-test, *t*(179) = 2.07, *p* = .04. Cohen's *d* for this test reveals that this is a very small effect size, however, *d* = 0.15, 95% CI \[0.01, 0.30\]. I calculated Cohen's *d* for this test using the authors' original data, and found that the original non-significant finding had a very similar effect size, *d* = 0.12, 95% CI \[-0.03, 0.27\]. Additionally, this result did not hold up when I ran this test with my larger dataset (N=78), *t*(233) = 1.44, *p* = 0.15, *d* = 0.09, 95% CI \[-0.03, 0.22\]. I therefore do not believe there is truly a significant difference between the ratings for digital items and 0.
+
+- **Significant interaction between format type and item (N=78):** When I ran my analyses with my larger sample, but not with my preregistered sample (N=60), I found a significant interaction between format type and item, LRT, $\chi$^2^(5) = 12.74, *p* = .026. The effect size of this interaction is small, $\eta$^2^~p~ = 0.03, 95% CI (one-sided): \[0.00, 1.00\]. This interaction was not significant in the original paper, nor was it significant when using data from my smaller, preregistered sample, LRT, $\chi$^2^(5) = 9.75, *p* = .083. If there is a true effect here such that the effect of format type differs by item, we would expect that the p-value would get smaller with a larger sample (which is what appears to have happened here). Future work could investigate this with a much larger sample.
+
+In summary, my experiment succeeded in replicating Lee and Gelman (2022). Adults in my sample, as in the original sample, evaluated violations of ownership more negatively for physical items than for digital items.
+
+One potential challenge in this replication is that the number of items was rather small, and it is possible that the participants did fully understand all of the items (e.g., the original authors point out that children in their sample (5-10 year olds in 2020) did not know what a videotape or CD were; these children would now be 11-16 years old now, and it is possible their knowledge level is similar to the primarily 18-22 year olds in my sample).
+
+Additionally, the differences I found point to the possibility that item type may have an impact on peoples' evaluations of violations of ownership. Future iterations of this work could address these open questions by using more items and different items, and collecting even larger samples.
 
 ```{r}
 print(sessionInfo())
