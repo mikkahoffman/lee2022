@@ -1,4 +1,4 @@
-# Replication of "The development of digital ownership in children"
+# Replication of "The development of digital ownership in children" - adult sample
 
 Experimental procedure, data, and analysis script for a replication of the adult sample of Lee and Gelman (2022). This experiment aims to investigate whether, for adults, behaviors that are seen as violations of property rights when referring to physical property are similarly viewed as violations when referring to digital property. 
 
