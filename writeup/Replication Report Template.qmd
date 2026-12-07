@@ -87,7 +87,7 @@ Differences in procedure: The original experiment was presented, randomized, and
 
 Differences in analysis plan: As the original study was collected before generative AI tools were widely used, they did not account for screening out potentially AI generated answers in their data cleaning. By using their methods, I would similarly not be screening out potential AI answers - this could introduce poor-quality data into my sample. I have thus added in both an attention check question and an AI honesty question, and will exclude participants who do not pass either. I also will not be excluding participants on the basis of their IP addresses not being based in the U.S., as this is not a huge concern when pulling from a UCSD undergraduate participant pool.
 
-The preregistration can be accessed at <https://doi.org/10.5281/zenodo.24205324>
+The preregistration can be accessed at <https://doi.org/10.5281/zenodo.24205324> and <https://doi.org/10.17605/OSF.IO/S4UJN>
 
 ### Methods Addendum (Post Data Collection)
 
@@ -225,22 +225,8 @@ ggplot(data=data_replication)+
 #histogram with number of responses per item
 ggplot(data=data_replication)+
   geom_histogram(aes(x=item), alpha=0.5, stat="count")+
-  labs(x="Question Name", y = "Reponse Count", title = "Number of responses for each item")+
+  labs(x="Item", y = "Reponse Count", title = "Number of responses for each item")+
   theme_classic()+
-  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
-  
-#jitter plot comparing item-level responses in each format
-ggplot(data = data_replication, aes(y=rating, x=item))+
-  geom_jitter(aes(color=format_type))+
-  stat_summary(fun = "mean",
-               geom = "point",
-               size=3)+
-  stat_summary(fun.data = "mean_cl_boot",
-               geom = "errorbar")+
-  theme_classic()+
-  facet_grid(~format_type)+
-  labs(x = "Item", y = "Rating", title = "Ratings by Item and Format")+
-  theme(legend.position = "none")+
   theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 
 #jitter plot comparing format-level responses for each item
@@ -271,7 +257,7 @@ data_replication |>
 
 <!-- The analyses as specified in the analysis plan. -->
 
-The confirmatory analysis finds a main effect of format type, LRT, $\chi$^2^(1) = 168.17, *b* = -1.23, *SE* = 0.08, *p* \<.001. This replicates the key result from the original paper. Furthermore, the 95% confidence interval for the estimate of the main effect of format type for my replication, [-1.39, -1.07] and the original, [-1.63, -1.29] overlap. 
+The confirmatory analysis finds a main effect of format type, LRT, $\chi$^2^(1) = 168.17, *b* = -1.23, *SE* = 0.08, *p* \<.001. This replicates the key result from the original paper. This is a large effect, $\eta$^2^~p~ = 0.43, 95% CI (one-sided) \[0.36, 1.00\], which is similar to the original effect size, $\eta$^2^~p~ = 0.48, 95% CI (one-sided) \[0.41, 1.00\]. Furthermore, the 95% confidence interval for the estimate of the main effect of format type for my replication, [-1.39, -1.07] and the original, [-1.63, -1.29] overlap. 
 
 This analysis also finds a main effect of item type, LRT, $\chi$^2^(5) = 37.60, *p* \<.001. 
 
@@ -298,7 +284,13 @@ doca.adult.m2 <- update(doca.adult.full, ~ . -format_type:item -item) #removes b
   drop1(doca.adult.m2, test="Chisq") #tests main effect of format type 
   
   summary(doca.adult.m2) ## final model
-  confint(doca.adult.m2, method = "Wald")
+```
+Effect size and CI of main effect of format type:
+```{r}
+#effect size
+eta_squared(doca.adult.m2)
+#confidence interval
+confint(doca.adult.m2, method = "Wald")
 ```
 
 *Side-by-side graph with original graph:*
@@ -366,7 +358,7 @@ cohens_d(doca.adult.nondigital$rating, mu=0)
 ```
 
 #### One-sample t-test comparing digital and non-digital ratings to a neutral valence of 0 (per subject rating):
-When re-run so that non-independence of ratings is accounted for using per subject ratings, one-sample t-tests now show that ratings for violations of physical property were rated negatively, *t*(59) = -13.11, *p*\<.001,*d* = -1.69, but that violations of digital property were not rated differently from 0, *t*(59) = 1.32, *p*\=.19,*d* = 0.17. 
+When re-run so that non-independence of ratings is accounted for using per subject ratings, one-sample t-tests now show that ratings for violations of physical property were rated negatively, *t*(59) = -13.11, *p*\<.001,*d* = -1.69, 95% CI [-2.08, -1.29], but that violations of digital property were not rated differently from 0, *t*(59) = 1.32, *p*\=.19,*d* = 0.17, 95% CI [-0.08, 0.43]. 
 
 ```{r}
 # do ratings differ from neutral? 
@@ -387,7 +379,7 @@ t.test(doca.adult.nondigital.persubj$per_subject_rating, mu=0)
 cohens_d(doca.adult.nondigital.persubj$per_subject_rating, mu=0)
 ```
 
-#### Effect size and visualization for main effect of item:
+#### Effect size and visualizations for main effect of item:
 The effect size for the main effect of item is medium sized, $\eta$^2^~p~ = 0.12, 95% CI (one-sided) \[0.06, 1.00\]. 
 
 ```{r}
@@ -404,6 +396,20 @@ ggplot(data = data_replication, aes(x=item, y=rating))+
   labs(x = "Item", y="How okay is it to take the item?")+
   scale_y_continuous(breaks = c(-2, -1, 0, 1, 2),
     labels = c("-2 (Totally Not Okay)", "-1", "0 (Neutral)", "1", "2 (Totally Okay)"))
+
+#jitter plot comparing item-level responses in each format
+ggplot(data = data_replication, aes(y=rating, x=item))+
+  geom_jitter(aes(color=format_type))+
+  stat_summary(fun = "mean",
+               geom = "point",
+               size=3)+
+  stat_summary(fun.data = "mean_cl_boot",
+               geom = "errorbar")+
+  theme_classic()+
+  facet_grid(~format_type)+
+  labs(x = "Item", y = "Rating", title = "Ratings by Item and Format")+
+  theme(legend.position = "none")+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 ```
 
 #### Repeated replication analyses with full N=78 dataset:
@@ -595,13 +601,13 @@ data_exploratory |>
 
 **Main Result:**
 
-The primary result of interest for this replication was the finding that adults found downloading a digital item to be more acceptable than taking a physical item. This was evaluated using a likelihood ratio test on the main effect of format type in a linear mixed model. When running this with my data, I found a significant main effect of format type, LRT, $\chi$^2^(1) = 168.17, *b* = -1.23, *SE* = 0.08, *p* \<.001. When compared to the original main effect, LRT, $\chi$^2^(1) = 194.2, *b* = -1.46, *SE* = 0.09, *p* \<.001, it seems as though the primary result replicated in direction and in significance. The effect is large, but smaller than the original effect, as confirmed by the fact that the confidence intervals for the estimate do not overlap. 
+The primary result of interest for this replication was the finding that adults found downloading a digital item to be more acceptable than taking a physical item. This was evaluated using a likelihood ratio test on the main effect of format type in a linear mixed model. When running this with my data, I found a significant main effect of format type, LRT, $\chi$^2^(1) = 168.17, *b* = -1.23, *SE* = 0.08, *p* \<.001. When compared to the original main effect, LRT, $\chi$^2^(1) = 194.2, *b* = -1.46, *SE* = 0.09, *p* \<.001, it seems as though the primary result replicated in direction and in significance. The estimate is slightly smaller than the original effect, but the difference seems minor, as confirmed by the fact that the 95% confidence intervals for the estimates overlap (original: [-1.63, -1.29], replication: [-1.39, -1.07]) and the fact that the effect size for both is large. 
 
 ### Commentary
 
 **Follow-up Exploratory Results:**
 
-My exploratory analyses provide further support for the replication of the main finding of the paper. A follow-up one-sampled t-test comparing ratings for physical objects to a neutral valence of 0 provided further evidence that participants rated violations of ownership for physical objects significantly negatively, *t*(179) = -18.22, *p*\<.001. The Cohen's *d* for this test shows that this was a large effect, *d* = -1.36, 95% CI \[-1.56, -1.15\]. This is very similar to the t-test from the original paper, *t*(179) = -19.74, *p* \<.001. When I calculated the Cohen's *d* for this test using the original data, the effect size was large as well (slightly larger than mine, in fact), *d =* -1.47, 95% CI \[-1.68, -1.26\].
+My exploratory analyses provide further support for the replication of the main finding of the paper. A follow-up one-sampled t-test comparing ratings for physical objects to a neutral valence of 0 provided further evidence that participants rated violations of ownership for physical objects significantly negatively, *t*(179) = -18.22, *p*\<.001. The Cohen's *d* for this test shows that this was a large effect, *d* = -1.36, 95% CI \[-1.56, -1.15\]. This is very similar to the t-test from the original paper, *t*(179) = -19.74, *p* \<.001. When I calculated the Cohen's *d* for this test using the original data, the effect size was large as well, *d =* -1.47, 95% CI \[-1.68, -1.26\].
 
 Additionally, I ran my confirmatory analyses and follow-up *t*-test with a slightly larger data set (N=78), since I collected data from a few more participants than I had preregistered. The main effect of format type remained significant, LRT, $\chi$^2^(1) = 213.54, *b* = -1.20, *SE* = 0.07, *p* \<.001, as did the *t*-test comparing ratings for physical objects to a neutral valence of 0, *t*(233) = -22.38, *p*\<.001, *d* = -1.46, 95% CI \[-1.65, -1.28\].
 
@@ -617,7 +623,7 @@ There were three primary differences from the original paper's results.
 
 One potential challenge in this replication is that, although I think it is unlikely, the uneven number of responses across item/format combinations may have skewed the results of this replication. Because the differences I found point to the possibility that item type may have an impact on peoples' evaluations of violations of ownership, future iterations of this work could investigate whether this effect is truly there or if it may have been impacted by the unbalanced distribution of responses in this replication. Future work could build on this work by using more items and different items, and collecting even larger samples. This would also address a second challenge with this replication: the number of items was rather small, and it is possible that the participants did not fully understand all of the items (e.g., the original authors point out that children in their sample (5-10 year olds in 2020) did not know what a videotape or CD were; these children would now be 11-16 years old now, and it is possible their knowledge level is similar to the primarily 18-22 year olds in my sample). 
 
-In summary, adults in my sample, as in the original sample, evaluated violations of ownership more negatively for physical items than for digital items. Although the key results was smaller in magnitude, my experiment succeeded in replicating Lee and Gelman (2022). 
+In summary, adults in my sample, as in the original sample, evaluated violations of ownership more negatively for physical items than for digital items. Although the key result was smaller in magnitude, my experiment succeeded in replicating Lee and Gelman (2022). 
 
 ```{r}
 print(sessionInfo())
