@@ -259,6 +259,12 @@ ggplot(aes(x=format_type, y=rating))+
     "digital" = "Digital",
     "nondigital" = "Physical"))+
     theme(legend.position = "none")
+
+#histogram of rating distributions
+data_replication |> 
+  ggplot(aes(x=rating))+
+  geom_histogram()+
+  facet_grid(~format_type)
 ```
 
 ### Confirmatory analysis
